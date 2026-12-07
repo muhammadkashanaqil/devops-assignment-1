@@ -187,12 +187,6 @@ kashan@DESKTOP-N1A6CKN:~/assignment/linux$
 ### Explanation:
 Using sudo for individual commands is safer than remaining logged in as root because it limits elevated privileges to commands that require them and reduces accidental system damage.
 
-
-
-
-
-```bash
-```
 ## Part 3 , Task 1
 
 ### Commands :
@@ -260,6 +254,132 @@ nothing added to commit but untracked files present (use "git add" to track)
 ### Explanation:
 
 The .env, server.log and tmp/ files should not appear as untracked files because .gitignore excludes them.
+
+
+
+
+## Part 3 , Task 3: Users, groups and sudo
+### Commands :
+
+```bash
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ cd ~/devops-assignment-1
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ echo "Learning Linux, Git and Bash scripting." >> README.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git status
+```
+
+### Output:
+
+```bash
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   .gitignore
+        new file:   README.md
+        new file:   answers.md
+        new file:   image.png
+        new file:   p2t4.png
+        new file:   screenshots/p2t2.png
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+        modified:   answers.md
+
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+
+
+
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   .gitignore
+        new file:   README.md
+        new file:   answers.md
+        new file:   image.png
+        new file:   p2t4.png
+        new file:   screenshots/p2t2.png
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   answers.md
+
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+
+
+```
+
+### Explanation:
+
+
+
+## Part 3 , Task 4 — Push to GitHub
+### Commands :
+
+```bash
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ ssh-keygen -t ed25519 -C "mohammadkashan001@gmail.com"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/home/kashan/.ssh/id_ed25519):
+Created directory '/home/kashan/.ssh'.
+Enter passphrase for "/home/kashan/.ssh/id_ed25519" (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/kashan/.ssh/id_ed25519
+Your public key has been saved in /home/kashan/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:1CCJYWRrgygZlcbCqqPBZ4mhsQ8L99IzDWnUq3gvQLQ mohammadkashan001@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|oo.o=o...        |
+|.==+.... o       |
+|=+..+.  . .      |
+|+.E.....         |
+|++o... .S        |
+|Ooo++ .          |
+|oBo* +           |
+|o + O .          |
+|   o =.          |
++----[SHA256]-----+
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEATN02sRXurC0v26Ajkj7uncCm98AGFY7q5FyAe6gPA mohammadkashan001@gmail.com
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ ssh -T git@github.com
+The authenticity of host 'github.com (4.186.157.192)' can't be established.
+ED25519 key fingerprint is: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Hi muhammadkashanaqil! You've successfully authenticated, but GitHub does not provide shell access.
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git remote add origin https://github.com/muhammadkashanaqil/devops-assignment-1.git
+```
+
+### Output:
+
+```bash
+Enumerating objects: 8, done.
+Counting objects: 100% (8/8), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (8/8), 59.20 KiB | 2.11 MiB/s, done.
+Total 8 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To github.com:muhammadkashanaqil/devops-assignment-1.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+```
+
+### Explanation:
+
+
+
 
 ## Part 3 , Task 2
 
