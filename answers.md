@@ -380,6 +380,173 @@ kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
 
 
 
+## Part 4: Branching, merge conflicts and pull requests
+## Part 4 , Task 1 ,Create and merge a branch
+### Commands :
+
+```bash
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ cd ~/devops-assignment-1
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git switch main
+M       answers.md
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git switch -c add-notes
+Switched to a new branch 'add-notes'
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ echo "DevOps combines development and operations." > notes.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git add notes.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git commit -m "Add DevOps notes"
+[add-notes d98673d] Add DevOps notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ echo "Git tracks changes in source code." >> notes.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git add notes.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git commit -m "Update DevOps notes"
+[add-notes bbd70e7] Update DevOps notes
+1 file changed, 1 insertion(+)
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git switch main
+M       answers.md
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git merge add-notes
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git branch -d add-notes
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git log --oneline --graph
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+```
+
+### Output:
+
+```bash
+Updating 4497ce3..bbd70e7
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+Deleted branch add-notes (was bbd70e7).
+* bbd70e7 (HEAD -> main) Update DevOps notes
+* d98673d Add DevOps notes
+* 4497ce3 (origin/main) Complete Part 3 Git and GitHub
+* 3ff470d Update README description
+```
+
+### Explanation:
+
+This is normally a fast-forward merge because main has not received any new commits since the branch was created.
+
+## Part 4 , Task 2: Create and resolve a merge conflict
+### Commands :
+
+```bash
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ echo "Hello from main" > greeting.txt
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git add greeting.txt
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git commit -m "Add original greeting"
+[main 54a1f54] Add original greeting
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+```
+
+### Output:
+
+```bash
+
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   greeting.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   answers.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+
+Hello from A
+Hello from B
+*   8c8edd7 (HEAD -> main) Resolve greeting merge conflict
+|\
+| * f8711f8 (branch-b) Update greeting from B
+* | 53d7ddb (branch-a) Update greeting from A
+|/
+* 54a1f54 Add original greeting
+* bbd70e7 Update DevOps notes
+* d98673d Add DevOps notes
+* 4497ce3 (origin/main) Complete Part 3 Git and GitHub
+* 3ff470d Update README description
+
+```
+
+### Explanation:
+
+
+## Part 4 , Task 4 Fork and pull request with a partner
+### Commands :
+
+```bash
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ cd ~/devops-assignment-1
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ echo "Part 6 covers Bash scripts, backups, health checks and cron." >> notes.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git add notes.md
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git commit -m "Add Part 6 notes. Closes #1"
+[add-yourname-tip 38a6dae] Add Part 6 notes. Closes #1
+ 1 file changed, 1 insertion(+)
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git push origin main
+Everything up-to-date
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+```
+
+### Output:
+
+```bash
+
+```
+
+### Explanation:
+
+
+
+
+## Part 5 , Task 1
+### Commands :
+
+```bash
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ ps -p 1 -o comm=
+systemd
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$
+```
+
+### Output:
+
+```bash
+
+```
+
+### Explanation:
+
+
+
+
+
+
+
 
 ## Part 3 , Task 2
 
