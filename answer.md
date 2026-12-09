@@ -2,56 +2,63 @@
 
 * **Name:** Muhammad Kashan
 * **Roll Number / ID:** 65563
-* **Section:** [Your Section]
 * **GitHub Repository:** https://github.com/muhammadkashanaqil/devops-assignment-1
-* **Partner Name:** [Partner's Full Name]
-* **My Pull Request to Partner's Repo:** [https://github.com/partner/devops-assignment-1/pull/1]
+* **Partner Name:** skashan
+* **My Pull Request to Partner's Repo:** [https://github.com/skashan067/devops-assignment-1/pull/1]
 * **Partner's Pull Request to My Repo:** [https://github.com/muhammadkashanaqil/devops-assignment-1/pull/1]
 
 ---
 
-## Part 1: DevOps concepts
+## Part 1, DevOps concepts
 
-### Part 1, Task 1
+### Task 1: Problems between developers and operations
 
-* **Problem 1 — Siloed teams and blame culture:** Developers and operations work separately with conflicting goals (developers want fast feature delivery while operations wants stability), leading to finger-pointing when releases break.
-  * **DevOps fix:** Establish shared ownership across the entire software lifecycle and hold blameless post-mortems after failures so both teams focus on fixing systemic weaknesses rather than blaming individuals.
-* **Problem 2 — Infrequent, large-batch manual deployments:** Holding features for three months creates risky "big bang" releases where many changes collide at once.
-  * **DevOps fix:** Implement Continuous Integration and Continuous Deployment (CI/CD) with automated testing so small, incremental changes are verified and deployed frequently with lower risk.
+Question: Developers finish a feature in two weeks, but operations releases it every three months and blames developers when something breaks.
+Problem :
+Slow deployment
+DevOps solution :
+Automate testing and deployment so small changes can be released frequently.
+Problem :
+Lack of collaboration and blaming
+DevOps solution :
+Build shared responsibility and a blameless culture between developers and operations.
 
-### Part 1, Task 2
+### Task 2: Eight stages of the DevOps lifecycle
 
-| Order | Lifecycle Stage | Free Course Tool |
-| :--- | :--- | :--- |
-| 1 | Plan | GitHub Issues |
-| 2 | Code | Git |
-| 3 | Build | GitHub Actions |
-| 4 | Test | `pytest` |
-| 5 | Release | Docker |
-| 6 | Deploy | Kubernetes |
-| 7 | Operate | Ansible |
-| 8 | Monitor | Grafana |
 
-### Part 1, Task 3
+| Stage   | Tool           |
+| ------- | -------------- |
+| Plan    | GitHub Issues  |
+| Code    | Git            |
+| Build   | GitHub Actions |
+| Test    | pytest         |
+| Release | Docker         |
+| Deploy  | Kubernetes     |
+| Operate | Ansible        |
+| Monitor | Grafana        |
 
-| CALMS Pillar | Concrete Action for a Student Team |
-| :--- | :--- |
-| **Culture** | Conduct supportive, blameless peer code reviews on Pull Requests and share responsibility for fixing broken builds. |
-| **Automation** | Set up a GitHub Actions workflow that automatically runs linters and `pytest` unit tests on every push. |
-| **Lean** | Break project requirements into small, single-purpose GitHub Issues so each member merges small pull requests frequently. |
-| **Measurement** | Track CI build times, deployment frequency, and test pass rates across sprints to identify bottlenecks. |
-| **Sharing** | Maintain clear setup instructions in `README.md` and document troubleshooting tips in a shared `tips/` folder on GitHub. |
+### Task 3: CALMS pillars with examples
 
-### Part 1, Task 4
 
-**(a) DORA Metrics:**
-* **Speed metrics:** Deployment Frequency and Lead Time for Changes.
-* **Stability metrics:** Change Failure Rate and Mean Time to Restore Service (MTTR).
+| Pillar      | Student team example                                    |
+| ----------- | ------------------------------------------------------- |
+| Culture     | Team members work together to fix bugs.                 |
+| Automation  | Automatically run tests when code changes.              |
+| Lean        | Complete small features instead of many tasks together. |
+| Measurement | Measure deployment time and failure rate.               |
+| Sharing     | Share documentation and knowledge on GitHub.            |
 
-**(b) The Three Ways:**
-* **An automated test that fails a push within minutes:** Feedback (The Second Way)
-* **A blameless review after an outage:** Continual learning (The Third Way)
-* **Releasing small changes every day instead of one big release every quarter:** Flow (The First Way)
+### Task 4: DORA metrics and Three Ways
+
+Speed metrics: Deployment frequency and lead time for changes.
+
+Stability metrics: Change failure rate and time to restore service.
+
+| Scenario                             | DevOps Way         |
+| ------------------------------------ | ------------------ |
+| Automated test detects a failed push | Feedback           |
+| Blameless review after an outage     | Continual learning |
+| Release small changes every day      | Flow               |
 
 ---
 
@@ -263,8 +270,18 @@ git push -u origin main
 git remote -v
 git log --oneline
 ```
-
-
+Output:
+```bash
+8d504b4 (HEAD -> main, origin/main) complete
+8c8edd7 Resolve greeting merge conflict
+f8711f8 (branch-b) Update greeting from B
+53d7ddb (branch-a) Update greeting from A
+54a1f54 Add original greeting
+bbd70e7 Update DevOps notes
+d98673d Add DevOps notes
+4497ce3 Complete Part 3 Git and GitHub
+3ff470d Update README description
+```
 
 Explanation:
 Adding the SSH remote URL links the local repository to GitHub using SSH key authentication, and `git push -u origin main` uploads the local commits while setting `origin/main` as the upstream tracking branch.
@@ -492,7 +509,35 @@ cat ~/.ssh/authorized_keys
 ```
 
 Output:
-
+```bash
+Enter same passphrase again:
+Your identification has been saved in /home/kashan/.ssh/id_ed25519
+Your public key has been saved in /home/kashan/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:1CCJYWRrgygZlcbCqqPBZ4mhsQ8L99IzDWnUq3gvQLQ mohammadkashan001@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|oo.o=o...        |
+|.==+.... o       |
+|=+..+.  . .      |
+|+.E.....         |
+|++o... .S        |
+|Ooo++ .          |
+|oBo* +           |
+|o + O .          |
+|   o =.          |
++----[SHA256]-----+
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEATN02sRXurC0v26Ajkj7uncCm98AGFY7q5FyAe6gPA mohammadkashan001@gmail.com
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ ssh -T git@github.com
+The authenticity of host 'github.com (4.186.157.192)' can't be established.
+ED25519 key fingerprint is: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Hi muhammadkashanaqil! You've successfully authenticated, but GitHub does not provide shell access.
+kashan@DESKTOP-N1A6CKN:~/devops-assignment-1$ git remote add origin https://github.com/muhammadkashanaqil/devops-assignment-1.git
+```
 ![Part 5 Task 3](screenshots/p5t3.png)
 
 Explanation:
